@@ -46,7 +46,13 @@ If they leave it blank, omit the card link entirely.
 
 If, after the card and the commits, you still cannot say what was wrong or missing before this change, ask one more question about that. Do not guess the why; the diff does not contain it.
 
-## Step 3: Draft title and body
+## Step 3: Capture screenshots
+
+If the diff changes anything a user sees (views, components, stylesheets, copy, front-end JS), capture screenshots now, before drafting. Take the after state only unless the user asks for before and after, and add mobile where the layout differs from desktop. Save them in `tmp/pr_screenshots/` (gitignored).
+
+Use the app already serving this branch. If nothing serves it, ask before starting anything. If a page can't be reached, say so when you show the draft instead of leaving the screenshots out.
+
+## Step 4: Draft title and body
 
 **Title:**
 - If a card ID was given: `[OPTIMUS-<id>] <short imperative description>`
@@ -97,17 +103,17 @@ Outside Notes, bullets only for a genuine enumeration (the states a job cleans, 
 
 Keep the tone natural and direct, not bureaucratic. Concrete beats general: "484 vs 500 litres", "57 loose jobs".
 
-UI changes get screenshots after the prose under a `## Before / after` or `## Screenshots` heading, desktop and mobile where the layout differs. Capture them into `tmp/pr_screenshots/` (gitignored); Step 5 attaches them.
+The screenshots from Step 3 go after the prose under a `## Screenshots` heading; Step 6 attaches them.
 
-## Step 4: Validate
+## Step 5: Validate
 
-Show the full proposed title and body to the user. Ask:
+Show the full proposed title and body to the user, and name the screenshots you'll attach. Ask:
 
 > "Happy with this? (yes to create, or tell me what to change)"
 
 Iterate on feedback until they approve. Do not run `gh pr create` until they explicitly say yes.
 
-## Step 5: Create the PR
+## Step 6: Create the PR
 
 Push the branch first (`gh pr create` can't prompt for a push target in a non-interactive run):
 ```
