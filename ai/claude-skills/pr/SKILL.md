@@ -86,6 +86,8 @@ Leave out:
 - How it works inside: names, keys, queues, which class a method went in. The reviewer reads the diff.
 - How the change was verified or tested.
 - Context the card already holds, and notes to yourself.
+- Numbers that drift as the work continues (rows processed so far, pages live). Numbers that describe the change itself are fine.
+- Lists of earlier PRs or batches that led here. Link the one PR the reviewer needs, if any.
 
 Example (#8451):
 
