@@ -24,6 +24,12 @@
 - Literal template output (no branch, interpolation or presenter key) gets no
   spec at all, even where the repo has precedent for one.
 
+## Scope
+
+- Propose the smallest change that solves the stated problem. Add caps,
+  budgets, retries, caches, config or fallbacks only when I ask or data shows
+  the need. When a plan keeps growing, step back and offer the minimal version.
+
 ## Verification
 
 - Always read the actual source file before claiming it needs changes or
