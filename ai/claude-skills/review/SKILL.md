@@ -19,7 +19,7 @@ disallowed-tools:
 
 # Parallel review
 
-Orchestrate the `carwow-code-reviewer` agent instead of reviewing in this conversation. The agent holds the mandate, the Carwow checklist and the report shape. This skill resolves the target, runs the agent twice at once with different focuses, and merges what comes back into one list the user can act on.
+Orchestrate the `optimus:carwow-code-reviewer` agent (from the factory's optimus plugin) instead of reviewing in this conversation. The agent holds the mandate, the Carwow checklist and the report shape. This skill resolves the target, runs the agent twice at once with different focuses, and merges what comes back into one list the user can act on.
 
 **Read-only.** Never edit files, commit, push, or post anything to GitHub. Findings go to the user in chat; they decide what to do with them.
 
@@ -35,7 +35,7 @@ Write down the exact commands the agents should run so every one of them looks a
 
 ## Step 2: Launch the reviewers in parallel
 
-One message, both Agent calls together, each with `subagent_type: carwow-code-reviewer` and no model override. Wait for both. Do not start a review of your own in the meantime.
+One message, both Agent calls together, each with `subagent_type: optimus:carwow-code-reviewer` and no model override. Wait for both. Do not start a review of your own in the meantime.
 
 **Reviewer A: full review.** The agent's own mandate, unchanged. The prompt gives the target (the commands to run, and for a PR the number so it can read the description and comments) and says "Review as your definition describes."
 
