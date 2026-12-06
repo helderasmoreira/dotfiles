@@ -19,4 +19,7 @@
     "workbench.colorTheme": "GitHub Light Colorblind (Beta)",
     "remote.autoForwardPortsSource": "hybrid",
     "claudeCode.preferredLocation": "panel",
+    "github.copilot.enable": {
+        "*": false
+    }
 }
