@@ -52,4 +52,6 @@ descriptions, docs, messages, review copy.
 - Lean: outcome, real constraints, precise references. Cut justification,
   restated decisions, anything derivable from the code or a linked doc, and
   numbers I didn't supply.
+- Incident updates and Slack drafts default to a few sentences. I'll ask for
+  more.
 - Long drafts: one section at a time for review.
