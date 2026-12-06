@@ -1,11 +1,13 @@
 # Shared preferences
 
-## Git & GitHub
+## Git, GitHub & Slack
 
 - Commit messages: imperative headline only; add a body only when the change
   is big enough to justify it.
 - Never post comments, replies, or reviews on GitHub conversations unless I
   explicitly ask. Don't offer or draft replies proactively.
+- When I ask for a Slack message, draft it in chat and stop. I post it myself;
+  don't offer to post it.
 
 ## Testing
 
