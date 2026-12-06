@@ -16,6 +16,7 @@ eval "$(rbenv init - zsh)"
 
 export PATH="$HOME/.local/bin:$PATH"
 export OPTIMUS_REVIEWER_CHECKOUT="$HOME/Work/Carwow/quotes_site"
+alias optimus-reviewer="$HOME/Work/Carwow/factory/plugins/optimus/scripts/optimus-reviewer"
 
 ### BEGIN carwow dev
 
