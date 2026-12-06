@@ -91,7 +91,7 @@
     "core@carwow-factory": true,
     "sre@carwow-factory": true,
     "chrome-devtools-mcp@chrome-devtools-plugins": true,
-    "ruby-lsp@claude-plugins-official": true,
+    "ruby-lsp@claude-plugins-official": false,
     "humanizer@humanizer": true,
     "optimus@carwow-factory": true
   },
