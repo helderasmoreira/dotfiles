@@ -1,5 +1,6 @@
 tap "anomalyco/tap"
 tap "stablyai/orca"
+brew "algolia"
 brew "autojump"
 brew "awscli"
 brew "coreutils"
@@ -12,6 +13,8 @@ brew "ghostscript"
 brew "gnu-sed"
 brew "mcfly"
 brew "node"
+brew "ollama", restart_service: :changed
+brew "poppler"
 brew "postgresql@18", restart_service: :changed
 brew "rbenv"
 brew "ripgrep"
@@ -27,6 +30,7 @@ cask "iterm2"
 cask "kap"
 cask "logi-options+"
 cask "meetingbar"
+cask "ngrok"
 cask "postico"
 cask "spotify"
 cask "stablyai/orca/orca", trusted: true
