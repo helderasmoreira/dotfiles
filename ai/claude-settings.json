@@ -41,7 +41,12 @@
       "Read(~/.fly/**)",
       "Read(~/.boto)",
       "Read(~/.netrc)",
-      "Read(~/.kube/**)"
+      "Read(~/.kube/**)",
+      "Read(~/.zshrc.local)",
+      "Read(~/.discourse-mcp-profile.json)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.local/share/opencode/auth.json)",
+      "Read(~/Library/Application Support/ngrok/ngrok.yml)"
     ],
     "ask": [
       "Read(**/.env*)",
