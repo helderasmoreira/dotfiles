@@ -23,3 +23,4 @@
 
 [filter "claude-settings"]
 	clean = jq -f ai/claude-settings-clean.jq
+	required = true
