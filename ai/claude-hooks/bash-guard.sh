@@ -27,18 +27,41 @@ gh_api_writes() {
   printf '%s\n' "$cmd" | grep -qE '[[:space:]](-f|-F|--field|--raw-field|--input)([[:space:]=]|$)'
 }
 
-case "$cwd" in
-  "$HOME/Work/Carwow"/*) carwow=1 ;;
-  *) carwow=0 ;;
-esac
+in_carwow() {
+  case "$1" in
+    "$HOME/Work/Carwow"/*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
 
-at_cmd='(^|[;&|(`])[[:space:]]*'
+git_c="git[[:space:]]+-C[[:space:]]+(\"[^\"]*\"|'[^']*'|[^[:space:]]+)[[:space:]]+"
 
-if [ "$carwow" = 1 ] && printf '%s\n' "$cmd" | grep -qE "${at_cmd}git worktree add"; then
+git_dir() {
+  local dir
+  dir=$(printf '%s\n' "$cmd" | grep -oE "${git_c}$1" | head -1 | sed -E "s/^git[[:space:]]+-C[[:space:]]+//; s/[[:space:]]+$1\$//")
+  dir=${dir#[\"\']}
+  dir=${dir%[\"\']}
+  case "$dir" in
+    "") dir=$cwd ;;
+    "~"*) dir="$HOME${dir#?}" ;;
+    '$HOME'*) dir="$HOME${dir#?HOME}" ;;
+    /*) ;;
+    *) dir="$cwd/$dir" ;;
+  esac
+  (cd "$dir" 2>/dev/null && pwd) || printf '%s\n' "$dir"
+}
+
+worktree_dir=$(git_dir worktree)
+commit_dir=$(git_dir commit)
+cmd=$(printf '%s\n' "$cmd" | sed -E "s/${git_c}/git /g")
+
+at_cmd='(^|[;&|(`])[[:space:]]*([A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*[[:space:]]+)*'
+
+if in_carwow "$worktree_dir" && printf '%s\n' "$cmd" | grep -qE "${at_cmd}git worktree add"; then
   deny "Use 'carwow worktree add BRANCH' instead of plain 'git worktree add'."
 fi
 
-if [ "$carwow" = 1 ] && printf '%s\n' "$cmd" | grep -qE "${at_cmd}bundle exec"; then
+if in_carwow "$cwd" && printf '%s\n' "$cmd" | grep -qE "${at_cmd}bundle exec"; then
   deny "Prefix 'bundle exec' with 'carwow run' in Carwow repos (carwow run bundle exec ...)."
 fi
 
@@ -56,8 +79,8 @@ if printf '%s\n' "$cmd" | grep -qE "^\[[A-Z][A-Z0-9-]*\]|-m ['\"]\[[A-Z][A-Z0-9-
   deny "No team or ticket prefix ([OPTIMUS], [NITRO-123], ...) in commit subjects."
 fi
 
-[ "$carwow" = 1 ] && [ -d "$cwd" ] || exit 0
-cd "$cwd" || exit 0
+in_carwow "$commit_dir" && [ -d "$commit_dir" ] || exit 0
+cd "$commit_dir" || exit 0
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
 
 scope=staged
