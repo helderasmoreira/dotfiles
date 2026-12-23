@@ -35,7 +35,7 @@ Write down the exact commands the agents should run so every one of them looks a
 
 ## Step 2: Launch the reviewers in parallel
 
-One message, both Agent calls together, each with `subagent_type: optimus:carwow-code-reviewer` and no model override. Wait for both. Do not start a review of your own in the meantime.
+One message, both Agent calls together, each with `subagent_type: optimus:carwow-code-reviewer`. Reviewer A runs with `model: fable` and Reviewer B with `model: opus`, whatever the session runs on, so two models see every change. Wait for both. Do not start a review of your own in the meantime.
 
 **Reviewer A: full review.** The agent's own mandate, unchanged. The prompt gives the target (the commands to run, and for a PR the number so it can read the description and comments) and says "Review as your definition describes."
 
